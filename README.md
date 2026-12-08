@@ -2,7 +2,7 @@
 
 The Jalat Map web app: MapLibre GL JS, TypeScript and Vite. It is built into a small nginx image, `map-web`.
 
-On the server, the platform's edge ([Jalat-Map-Service](https://github.com/Jalat-Parcel-Delivery/Jalat-Map-Service)) forwards `/` to this image. The edge also serves, on the same address:
+On the server, the platform's edge (Jalat-Map-Service) forwards `/` to this image. The edge also serves, on the same address:
 
 - `/config.json`: the API base URL and the browser API key, which are environment settings
 - `/styles`, `/fonts` and `/tiles`: the map
@@ -19,7 +19,7 @@ MAP_EDGE_URL=http://localhost:8080 npm run dev   # proxies /tiles, /styles, /fon
 npm run test:e2e                           # Playwright, against E2E_BASE_URL (default http://localhost:8080)
 ```
 
-The edge can be the local stack from Jalat-Map-Service (`docker compose up`) or the dev server. To build this app into the local stack, set `WEB_SRC=../../Jalat-Map-Web` in that repository's `deploy/.env`.
+The edge can be the local stack from Jalat-Map-Service (`docker compose up`) or the dev server. To build this app into the local stack, set `WEB_SRC=../../jalat-map-web` in that repository's `deploy/.env`.
 
 ## Deploy
 
