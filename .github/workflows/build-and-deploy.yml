@@ -3,7 +3,7 @@ name: Build and deploy (reusable)
 # Called by development.yml and production.yml. Tests, builds map-web for linux/amd64, pushes it to
 # Huawei SWR (tags: commit sha and latest), then asks the environment's Swarm node to run that sha:
 #   /opt/jalat-map/deploy/scripts/deploy.sh --set web=<sha>
-# The node, its settings, secrets and the stack file belong to Jalat-Map-Service; this repository
+# The node, its settings, secrets and the stack file belong to jalat-map-config; this repository
 # only chooses its own image version. New environment variables or secrets for this component go
 # into the platform's deploy/stack.yml first, and are deployed before the release that needs them.
 #
