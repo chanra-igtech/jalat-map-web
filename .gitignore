@@ -5,3 +5,5 @@ playwright-report/
 .env
 *.log
 .DS_Store
+.env.*.local
+.env.local
