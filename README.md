@@ -23,8 +23,8 @@ The edge can be the local stack from jalat-map-config, cloned next to this repos
 
 ## Deploy
 
-- Push to `development` to deploy to the dev server, or to `master` for production (`.github/workflows/`).
+- Push to `development` to deploy to the dev server, to `uat` for the UAT server, or to `master` for production (`.github/workflows/`). Changes flow `development` → `uat` → `master`.
 - CI runs the tests and build, pushes `map-web:<sha>` to SWR, then runs `deploy.sh --set web=<sha>` on the node.
 - Rollback, on the node: `sudo /opt/jalat-map/deploy/scripts/deploy.sh --set web=<earlier sha>`.
 
-Repository secrets are the same as the platform's: `DEV_*` and `PROD_*`.
+Repository secrets are the same as the platform's: `DEV_*`, `UAT_*` and `PROD_*`.
