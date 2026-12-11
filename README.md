@@ -98,8 +98,23 @@ The first `npm run test:e2e` needs a browser: `npx playwright install chromium`.
 
 ## Deploy
 
-- Push to `development` to deploy to the dev server, to `uat` for the UAT server, or to `master` for production (`.github/workflows/`). Changes flow `development` → `uat` → `master`.
-- CI runs the tests and build, pushes `map-web:<sha>` to SWR, then runs `deploy.sh --set web=<sha>` on the node.
-- Rollback, on the node: `sudo /opt/jalat-map/deploy/scripts/deploy.sh --set web=<earlier sha>`.
+Releases are git tags. Merge first, then tag the merged commit and push the tag:
+
+| Tag | Deploys to | The commit must be on |
+|---|---|---|
+| `v1.4.0-dev.1`, `-dev.2`, ... | dev server | `development` |
+| `v1.4.0-rc.1`, `-rc.2`, ... | UAT server | `uat` |
+| `v1.4.0` | production | `master` |
+
+```bash
+git switch development && git pull
+git tag -a v1.4.0-dev.1 -m "v1.4.0-dev.1" && git push origin v1.4.0-dev.1
+```
+
+- Pushing to a branch no longer deploys. Changes still flow `development` → `uat` → `master`; CI refuses a tag in the wrong format or on a commit that isn't on its environment's branch.
+- CI runs the tests and build, pushes `map-web:<tag>` (plus `:<sha>` and `:latest`) to SWR, then runs `deploy.sh --set web=<tag>` on the node.
+- Release notes: after the deploy, CI publishes the tag as a GitHub Release (Releases page) with notes grouped from the commit messages (`feat:`, `fix:`, `refactor:` ...) since the previous release of the same kind. `-dev`/`-rc` are pre-releases. Preview before tagging: `scripts/release-notes.sh HEAD <previous tag>`.
+- Redeploy a release: run the environment's workflow from the Actions tab and pick the tag under "Use workflow from".
+- Rollback, on the node: `sudo /opt/jalat-map/deploy/scripts/deploy.sh --set web=<earlier tag>` (`--show` lists the history).
 
 Repository secrets are the same as the platform's: `DEV_*`, `UAT_*` and `PROD_*`.
